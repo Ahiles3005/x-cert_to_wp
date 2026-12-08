@@ -102,7 +102,7 @@
                         <!-- Logo -->
                         <div id="logo" class="logo">
                             <a href="/" title="Главная" rel="home" id="img-logo" class="img-logo">
-                                <img src="https://x-cert.ru/sites/default/files/logo2.png" alt="Главная">
+                                <img src="/wp-content/themes/x-cert/img/logo2.png" alt="Главная">
                             </a>
                         </div><!-- /#name-and-slogan -->
                     </div>
@@ -143,63 +143,60 @@
             </div>
 
             <!-- Region Header -->
-            <div id="header_wrapper" class="header_wrapper img-bg"
-                 style="background-image: url(https://x-cert.ru/sites/default/files/bg01.jpg); background-position: center top;">
-                <div class="container-12">
-                    <div class="grid-12">
-                        <div class="region region-header">
+            <?php if ( is_front_page() ) : ?>
+                <?php $header_settings = xcert_get_header_settings(); ?>
+                <div id="header_wrapper" class="header_wrapper img-bg"
+                     style="background-image: url(<?php echo esc_url($header_settings['bg_image_url']); ?>); background-position: center top;">
+                    <div class="container-12">
+                        <div class="grid-12">
+                            <div class="region region-header">
 
-                            <div id="block-views-slider-block"
-                                 class="block-views-slider-block block block-views block-even">
-                                <!-- Block title -->
+                                <div id="block-views-slider-block"
+                                     class="block-views-slider-block block block-views block-even">
+                                    <!-- Block title -->
 
-                                <!-- Block content -->
-                                <div class="content block-content clearfix">
-                                    <div class="view view-slider view-id-slider view-display-id-block view-dom-id-9e6a6de3c9046c84b2418150c666fe74">
+                                    <!-- Block content -->
+                                    <div class="content block-content clearfix">
+                                        <div class="view view-slider view-id-slider view-display-id-block view-dom-id-9e6a6de3c9046c84b2418150c666fe74">
 
 
-                                        <div class="view-content">
-                                            <div id="flexslider-1" class="flexslider optionset-default">
-                                                <ul class="slides">
-                                                    <li>
-                                                        <div class="views-field views-field-nothing flex-caption clearfix">
-                                                            <div class="grid-7 alpha omega">
-                                                                <h2>Российский лидер </h2>
-                                                                <h4>сертификационных услуг</h4>
-                                                                <!--div class="btn"><a href="/?q=node/90">Read more</a></div-->
+                                            <div class="view-content">
+                                                <div id="flexslider-1" class="flexslider optionset-default">
+                                                    <ul class="slides">
+                                                        <li>
+                                                            <div class="views-field views-field-nothing flex-caption clearfix">
+                                                                <div class="grid-7 alpha omega">
+                                                                    <?php echo wp_kses_post($header_settings['slide_1_html']); ?>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="views-field views-field-nothing flex-caption clearfix">
-                                                            <div class="grid-7 alpha omega">
-                                                                <h2>Правильный подход </h2>
-                                                                <h4>к испытаниям и сертификации</h4>
-                                                                <!--div class="btn"><a href="/?q=node/89">Read more</a></div-->
+                                                        </li>
+                                                        <li>
+                                                            <div class="views-field views-field-nothing flex-caption clearfix">
+                                                                <div class="grid-7 alpha omega">
+                                                                    <?php echo wp_kses_post($header_settings['slide_2_html']); ?>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <div class="views-field views-field-nothing flex-caption clearfix">
-                                                            <div class="grid-7 alpha omega">
-                                                                <h2>Мы всё знаем</h2>
-                                                                <h4>о подтверждении соответствия продукции</h4>
-                                                                <!--div class="btn"><a href="/?q=node/50">Read more</a></div-->
+                                                        </li>
+                                                        <li>
+                                                            <div class="views-field views-field-nothing flex-caption clearfix">
+                                                                <div class="grid-7 alpha omega">
+                                                                    <?php echo wp_kses_post($header_settings['slide_3_html']); ?>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
+                                                        </li>
+                                                    </ul>
+                                                </div>
                                             </div>
+
+
                                         </div>
-
-
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            <?php endif; ?>
             <!-- Region Header bottom -->
             <div id="header_bottom_wrapper" class="header_bottom_wrapper img-bg"
                  style="background-image: url(https://x-cert.ru/sites/default/files/bg02.jpg); background-position: center top;">
