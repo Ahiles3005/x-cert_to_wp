@@ -83,6 +83,7 @@
 
     <link rel="stylesheet" href="/wp-content/themes/x-cert/css/style-mobile.css" media="screen" id="style-mobile">
     <link rel="stylesheet" href="/wp-content/themes/x-cert/css/skeleton-mobile.css" media="screen" id="skeleton-mobile">
+    <?php wp_head(); ?>
 </head>
 <body id="body" class="html front not-logged-in no-sidebars page-node with-navigation with-subnav" >
 <a href="#main-menu" class="element-invisible element-focusable">Skip to navigation</a>
