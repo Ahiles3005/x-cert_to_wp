@@ -90,7 +90,7 @@ input[type="text"], input[type="color"], input[type="date"], input[type="datetim
 	max-width:100%;
 	padding:9px 15px 10px;
 }
-fieldset { border-color:#999; }
+
 label { display:inline-block; }
 #search-form .form-item { display:block; }
 #user-login .form-text, #contact-site-form .form-text, .search-form .form-text { width:100%; }
@@ -1718,3 +1718,22 @@ table .mini-day-on a:hover { text-decoration:underline; }
 }
 .switcher:hover { text-decoration:underline; }
 .region-page-bottom pre { padding:0 !important; }
+
+/* Messages for contact form */
+.form-message {
+	margin-bottom: 15px;
+}
+.form-message-success {
+	padding: 12px 15px;
+	background: #dff0d8;
+	border: 1px solid #c1e2b6;
+	border-radius: 4px;
+	color: #3c763d;
+}
+.form-message-error {
+	padding: 12px 15px;
+	background: #f2dede;
+	border: 1px solid #ebccd1;
+	border-radius: 4px;
+	color: #a94442;
+}

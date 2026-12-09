@@ -136,7 +136,7 @@
 
 
                                                             <div class="pane-content">
-                                                                <form class="user-info-from-cookie contact-form" action="/?q=contacts" method="post" id="contact-site-form" accept-charset="UTF-8"><div><div class="form-item form-type-textfield form-item-name">
+                                                                <form class=" contact-form" action="/?q=contacts" method="post" id="contact-site-form" accept-charset="UTF-8"><div><div class="form-item form-type-textfield form-item-name">
                                                                             <label class="element-invisible" for="edit-name">Ваше имя <span class="form-required" title="Это поле обязательно для заполнения.">*</span></label>
                                                                             <input placeholder="Название" type="text" id="edit-name" name="name" value="" size="60" maxlength="255" class="form-text required" />
                                                                         </div>

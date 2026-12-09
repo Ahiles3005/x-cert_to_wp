@@ -153,6 +153,7 @@ jQuery(document).ready(function () {
 	jQuery(".contact-form .form-item-name").append('<div class="error-message">Обязательное поле!</div>');
 	jQuery(".contact-form .form-item-mail").append('<div class="error-message">Введите корректный E-mail!</div>');
 	jQuery(".contact-form .form-item-subject").append('<div class="error-message">Обязательное поле!</div>');
+	jQuery(".contact-form .form-item-agree").append('<div class="error-message">Обязательное поле!</div>');
 	jQuery(".contact-form .form-item-message .form-textarea-wrapper").append('<div class="error-message">Обязательное поле!</div>');
 
 	jQuery(".contact-form input[type='reset']").on("click", function($) {
