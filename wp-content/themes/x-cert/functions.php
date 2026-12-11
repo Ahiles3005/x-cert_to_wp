@@ -174,3 +174,7 @@ class Custom_Footer_Menu extends Walker_Nav_Menu {
     }
 }
 
+
+add_action( 'after_setup_theme', function () {
+    add_theme_support( 'post-thumbnails' );
+} );
