@@ -42,7 +42,7 @@
 					}
 				lastScrollValue = tmpScrolled;
 
-				correctionValue = getOptions.correctionSelector.outerHeight(true);
+				let correctionValue = getOptions.correctionSelector.outerHeight(true);
 				documentScroll = parseInt(_window.scrollTop());
 
 				if (thisOffsetTop - correctionValue < documentScroll) {

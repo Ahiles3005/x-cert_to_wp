@@ -6,10 +6,7 @@
 <head>
     <meta charset="utf-8" />
 
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBD5dD3CWD6wm8vtn05s7jcbzWwQuvtiPQ&v=3.exp&amp;sensor=false"></script>
 
-
-    <title>Добро пожаловать на сайт Аккредитованный Орган по сертификации &quot;ИКС-СЕРТ&quot; RA.RU.11АД11 | Аккредитованный Орган по сертификации &quot;ИКС-СЕРТ&quot; RA.RU.11АД11</title>
 
 
     <style type="text/css" media="screen">
@@ -52,7 +49,7 @@
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/superfish.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.easing.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/supersubs.js"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.loader.js"></script>
+
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.mobilemenu.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.debouncedresize.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.ui.totop.js"></script>
@@ -67,6 +64,8 @@
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.form.min.js?v=2.69"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.isotope.min.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/views_isotope.js"></script>
+    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.loader.js"></script>
+    <script type="text/javascript" src="/wp-content/themes/x-cert//js/contact-form.js"></script>
 
     <style type="text/css" media="all">
         @import url("/wp-content/themes/x-cert/css/flexible.css");
@@ -87,8 +86,8 @@
     <?php wp_head(); ?>
 </head>
 <body id="body" class="html front not-logged-in no-sidebars page-node with-navigation with-subnav" >
-<a href="#main-menu" class="element-invisible element-focusable">Skip to navigation</a>
-<a href="#content" class="element-invisible element-focusable">Перейти к основному содержанию</a>
+<!--<a href="#main-menu" class="element-invisible element-focusable">Skip to navigation</a>-->
+<!--<a href="#content" class="element-invisible element-focusable">Перейти к основному содержанию</a>-->
 
 <div id="page-wrapper" class="page-wrapper">
     <div id="page" class="page">
