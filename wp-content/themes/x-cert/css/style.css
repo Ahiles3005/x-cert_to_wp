@@ -1,4 +1,4 @@
-@import url(//fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700,700italic);
+/*@import url(//fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700,700italic);*/
 
 
 
@@ -191,7 +191,7 @@ img {
 	max-width:100%;
 }
 img.lazyloader-icon { width:auto !important; }
-.frame, .field-type-image, .views-field-field-image, .views-field-field-blog-media, .view-portfolio .isotope-element .views-field-field-portfolio-image, .views-field-field-employee-photo, .field-name-field-blog-media, .field-name-field-image, .field-name-field-portfolio-image, .field-name-field-service-image, .field-name-field-employee-photo, .field-name-field-banner-image, .field-name-field-slide-image {
+.frame, .field-type-image, .views-field-field-image, .views-field-field-blog-media, .view-portfolio .portfolio-grid__item .views-field-field-portfolio-image, .views-field-field-employee-photo, .field-name-field-blog-media, .field-name-field-image, .field-name-field-portfolio-image, .field-name-field-service-image, .field-name-field-employee-photo, .field-name-field-banner-image, .field-name-field-slide-image {
 	margin-bottom:30px;
 	position:relative;
 }
@@ -281,7 +281,7 @@ table td { padding:5px; }
 .region .block { margin-bottom:40px; }
 .region .block:last-child, .region .block[class*="grid-"] { margin-bottom:0; }
 .region-page-bottom { position:static; }
-.video-bg { background:url(../images/ajax-loader.gif) center center no-repeat; }
+.video-bg { background:url(../img/ajax-loader.gif) center center no-repeat; }
 .video-bg a.tm_video_bg {
 	font-size:0;
 	line-height:0;
@@ -825,33 +825,40 @@ div.messages .dismiss:hover {
 	line-height:56px;
 	margin-bottom:34px;
 }
-#isotope-container {
-	margin-left:-15px;
-	margin-right:-15px;
+.portfolio-grid__list {
+	display:grid;
+	grid-template-columns:repeat(3, minmax(0, 1fr));
+	gap:80px 30px;
 }
-.isotope-element {
+.portfolio-grid__item {
 	-moz-box-sizing:border-box;
 	-webkit-box-sizing:border-box;
 	box-sizing:border-box;
 	background:none;
 	color:inherit;
-	margin:0 15px 80px;
 	height:auto;
 	overflow:visible;
 	padding:0;
 	position:relative;
 	width:auto;
 }
-.isotope-element .views-field-field-portfolio-image { background:url(../images/ajax-loader.gif) center center no-repeat #fff; }
-.isotope-element .views-field-body { margin-bottom:35px; }
-.isotope-element .views-field-field-portfolio-image a {
+.portfolio-grid__item a { text-decoration:none; }
+@media (max-width: 787px) {
+	.portfolio-grid__list { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 379px) {
+	.portfolio-grid__list { grid-template-columns:minmax(0, 1fr); }
+}
+.portfolio-grid__item .views-field-field-portfolio-image { background:url(../img/ajax-loader.gif) center center no-repeat #fff; }
+.portfolio-grid__item .views-field-body { margin-bottom:35px; }
+.portfolio-grid__item .views-field-field-portfolio-image a {
 	background:#2b3336;
 	display:block;
 	overflow:hidden;
 	position:relative;
 	text-decoration:none;
 }
-.isotope-element .views-field-field-portfolio-image a.colorbox:after {
+.portfolio-grid__item .views-field-field-portfolio-image a.colorbox:after {
 	-moz-transition:.3s ease;
 	-o-transition:.3s ease;
 	-webkit-transition:.3s ease;
@@ -871,7 +878,7 @@ div.messages .dismiss:hover {
 	top:50%;
 	z-index:999;
 }
-.isotope-element .views-field-field-portfolio-image a:hover img {
+.portfolio-grid__item .views-field-field-portfolio-image a:hover img {
 	-moz-transform:scale(1.3);
 	-ms-transform:scale(1.3);
 	-o-transform:scale(1.3);
@@ -879,8 +886,8 @@ div.messages .dismiss:hover {
 	transform:scale(1.3);
 	opacity:.15;
 }
-.isotope-element .views-field-field-portfolio-image a:hover:after { font-size:48px; }
-.isotope-element .views-field-field-portfolio-image img {
+.portfolio-grid__item .views-field-field-portfolio-image a:hover:after { font-size:48px; }
+.portfolio-grid__item .views-field-field-portfolio-image img {
 	-moz-transition:.2s ease;
 	-o-transition:.2s ease;
 	-webkit-transition:.2s ease;
@@ -1616,7 +1623,7 @@ table .mini-day-on a:hover { text-decoration:underline; }
 .google-map-api { height:434px; }
 .footer_top_wrapper .region { padding:0; }
 .page-footer {
-	background:url(../images/bg01.jpg) center top no-repeat #5294BD;
+	background:url(../img/bg01-2.jpg) center top no-repeat #5294BD;
 	background-size:cover;
 	clear:both;
 	color:#fff;
@@ -1736,4 +1743,11 @@ table .mini-day-on a:hover { text-decoration:underline; }
 	border: 1px solid #ebccd1;
 	border-radius: 4px;
 	color: #a94442;
+}
+
+
+.view-portfolio .portfolio-grid__item img {
+	width:100%;
+	height:282px;
+	object-fit: cover;
 }

@@ -13,8 +13,8 @@
         @import url("/wp-content/themes/x-cert/css/tipsy.css");
     </style>
     <style type="text/css" media="all">
-        @import url("/wp-content/themes/x-cert/css/views_isotope.css");
-        @import url("/wp-content/themes/x-cert/css/colorbox.css");
+        /*@import url("/wp-content/themes/x-cert/css/views_isotope.css");*/
+        /*@import url("/wp-content/themes/x-cert/css/colorbox.css");*/
 
     </style>
     <link type="text/css" rel="stylesheet" href="/wp-content/themes/x-cert/css/popup.css" media="all" />
@@ -62,8 +62,8 @@
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/migrate.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/tm-parallax2.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.form.min.js?v=2.69"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.isotope.min.js"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/views_isotope.js"></script>
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.isotope.min.js"></script>-->
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/views_isotope.js"></script>-->
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.loader.js"></script>
     <script type="text/javascript" src="/wp-content/themes/x-cert//js/contact-form.js"></script>
 

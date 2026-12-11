@@ -29,15 +29,24 @@
 
                                 <div class="content node-content">
 
-                                    <!-- Node content -->
-                                    <div class="field field-name-body field-type-text-with-summary field-label-hidden">
-                                        <div class="field-items">
-                                            <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
+                                    <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
 
+                                        <?php if (has_post_thumbnail()) : ?>
+                                            <div class="field field-name-field-portfolio-image field-type-image field-label-hidden">
+                                                <div class="field-items">
+                                                    <div class="field-item even"><?php the_post_thumbnail('full'); ?></div>
+                                                </div>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <!-- Node content -->
+                                        <div class="field field-name-body field-type-text-with-summary field-label-hidden">
+                                            <div class="field-items">
                                                 <?php the_content(); ?>
-                                            <?php endwhile; endif; ?>
+                                            </div>
                                         </div>
-                                    </div>
+
+                                    <?php endwhile; endif; ?>
                                 </div>
 
 

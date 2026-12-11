@@ -4,100 +4,6 @@ jQuery(window).bind('load', function() {
 
 (function($) {
 	jQuery(window).load(function($) {
-		if (jQuery(".portfolio-grid").length) {
-			function getNumColumns() {
-				var $folioWrapper = jQuery('#isotope-container').data('cols');
-
-				if ($folioWrapper == '1col') {
-					var winWidth = jQuery("#isotope-container").width(),
-						column = 1;
-					return column;
-				}
-
-				else if ($folioWrapper == '2cols') {
-					var winWidth = jQuery("#isotope-container").width(),
-						column = 2;
-					if (winWidth < 380) {
-						column = 1;
-					}
-					return column;
-				}
-
-				else if ($folioWrapper == '3cols') {
-					var winWidth = jQuery("#isotope-container").width(),
-						column = 3;
-					if (winWidth < 380) {
-						column = 1;
-					}
-					else if ((winWidth >= 380) && (winWidth < 788)) {
-						column = 2;
-					}
-					else if (winWidth >= 788) {
-						column = 3;
-					}
-					return column;
-				}
-
-				else if ($folioWrapper == '4cols') {
-					var winWidth = jQuery("#isotope-container").width(),
-						column = 4;
-					if (winWidth < 380) {
-						column = 1;
-					}
-					else if ((winWidth >= 380) && (winWidth < 788)) {
-						column = 2;
-					}
-					else if ((winWidth >= 788) && (winWidth < 940)) {
-						column = 3;
-					}
-					else if (winWidth >= 940) {
-						column = 4;
-					}
-					return column;
-				}
-			}
-
-			function setColumnWidth() {
-				var columns = getNumColumns(),
-					containerWidth = jQuery("#isotope-container").width(),
-					postWidth;
-
-				if (columns == 1) {
-					postWidth = containerWidth - 30;
-				}
-				if (columns == 2) {
-					postWidth = (containerWidth - 60)/columns;
-				}
-				if (columns == 3) {
-					postWidth = (containerWidth - 90)/columns;
-				}
-				if (columns == 4) {
-					postWidth = (containerWidth - 120)/columns;
-				}
-
-				postWidth = Math.floor(postWidth);
-
-				jQuery(".isotope-element").each(function(index) {
-					jQuery(this).css({"width" : postWidth + "px"});
-				});
-			}
-
-			var $container = jQuery('#isotope-container'),
-				filters = {},
-				items_count = jQuery(".isotope-element").size();
-
-			setColumnWidth();
-			$container.isotope({
-				itemSelector		: '.isotope-element',
-				layoutMode			: 'fitRows',
-			});
-
-			jQuery(window).on("debouncedresize", function(event) {
-				setColumnWidth();
-				$container.isotope()
-			});
-		};
-
 		if (jQuery.cookie('the_cookie') == 0) {
 			styleSwitch(0)
 		}
@@ -123,7 +29,9 @@ jQuery(window).bind('load', function() {
 	});
 })(jQuery);
 
-jQuery(document).ready(function () {
+// Параметр jQuery "затеняет" глобальную переменную: колбэк получает тот экземпляр
+// jQuery, на котором он был зарегистрирован (1.8.3), а не перезаписанный WordPress-ом (3.7.1).
+jQuery(document).ready(function (jQuery) {
 	jQuery("#isotope-options .option-set li a[data-option-value='.show-all']").addClass("selected");
 
 	// Sticky menu
