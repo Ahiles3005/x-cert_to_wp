@@ -9,7 +9,7 @@
         <!-- Footer
         ======================================================================================= -->
         <footer id="footer" class="footer page-footer clearfix" role="contentinfo">
-
+            <?php if ( is_front_page() ) : ?>
             <!-- Region Footer top -->
             <div id="footer_top_wrapper" class="footer_top_wrapper region-fullwidth">
                 <div class="region region-footer-top">
@@ -25,6 +25,8 @@
                     </div>
                 </div>
             </div>
+
+            <?php endif; ?>
             <div id="footer-wrapper" class="footer-wrapper">
                 <div class="container-12">
                     <!-- Region Footer -->
@@ -38,7 +40,7 @@
                                 <div class="content block-content clearfix">
                                     <div>
                                         <div class="sitelogo"><a href="/" class="active"><img
-                                                        src="/sites/default/files/footer-logo.png" alt=""></a></div>
+                                                        src="/wp-content/themes/x-cert/img/footer-logo.png" alt=""></a></div>
                                         <span class="sitename">ООО «ИКС-СЕРТ» </span> &copy; 2026<br/><br/>При
                                         копировании или цитировании ссылка на сайт обязательна!
                                     </div>
@@ -61,22 +63,16 @@
                                 <!-- Block content -->
                                 <div class="content block-content clearfix">
                                     <div class="menu-block-wrapper menu-block-1 menu-name-main-menu parent-mlid-0 menu-level-1">
-                                        <ul class="menu clearfix">
-                                            <li class="first leaf active menu-mlid-201 id- mid-201"><a href="/"
-                                                                                                       title="Front page"
-                                                                                                       class="active">Главная</a>
-                                            </li>
-                                            <li class="leaf active menu-mlid-8251 id- mid-8251"><a
-                                                        href="/#header_bottom_wrapper" title="" class="active">О нас</a>
-                                            </li>
-                                            <li class="leaf has-children menu-mlid-739 id- mid-739"><a
-                                                        href="/?q=portfolio" title="">Для заявителя</a></li>
-                                            <li class="leaf menu-mlid-4931 id- mid-4931"><a href="/?q=contacts"
-                                                                                            title="">Контакты</a></li>
-                                            <li class="last leaf menu-mlid-8508 id- mid-8508"><a
-                                                        href="https://x-cert.ru/?q=policy-privacy" title="">Политика
-                                                    обработки персональных данных</a></li>
-                                        </ul>
+                                        <?php wp_nav_menu(array(
+                                                'menu' => 3, // ID меню
+                                                'container' => false,
+                                                'fallback_cb' => false,
+                                                'depth' => 1,
+                                                'menu_class' => 'menu clearfix',
+                                                'menu_id' => '',
+                                                'walker' => new Custom_Footer_Menu(),
+                                        ));
+                                        ?>
                                     </div>
                                 </div>
                             </div>
