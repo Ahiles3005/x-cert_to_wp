@@ -28,6 +28,7 @@
         @import url("/wp-content/themes/x-cert/css/flexslider.css");
         @import url("/wp-content/themes/x-cert/css/tm_block_bg.css");
         @import url("/wp-content/themes/x-cert/css/superfish.css");
+        @import url("/wp-content/themes/x-cert/css/shortcodes.css");
     </style>
     <style type="text/css" media="screen">
         @import url("/wp-content/themes/x-cert/css/boilerplate.css");
@@ -117,25 +118,19 @@
 
                                 <!-- Block content -->
                                 <div class="content block-content clearfix">
-                                    <ul id="superfish-1"
-                                        class="menu sf-menu sf-main-menu sf-horizontal sf-style-none sf-total-items-5 sf-parent-items-1 sf-single-items-4">
-                                        <li id="menu-201-1"
-                                            class="active-trail first odd sf-item-1 sf-depth-1 sf-no-children"><a
-                                                    href="/" title="Front page" class="sf-depth-1 active">Главная</a>
-                                        </li>
-                                        <li id="menu-8251-1"
-                                            class="active-trail middle even sf-item-2 sf-depth-1 sf-no-children"><a
-                                                    href="/#header_bottom_wrapper" title="" class="sf-depth-1 active">О
-                                                нас</a></li>
-                                        <li id="menu-739-1" class="middle odd sf-item-3 sf-depth-1"><a
-                                                    href="/?q=portfolio" title="" class="sf-depth-1">Для заявителя</a>
-                                        </li>
-                                        <li id="menu-4931-1" class="middle even sf-item-4 sf-depth-1 sf-no-children"><a
-                                                    href="/?q=contacts" title="" class="sf-depth-1">Контакты</a></li>
-                                        <li id="menu-8508-1" class="last odd sf-item-5 sf-depth-1 sf-no-children"><a
-                                                    href="https://x-cert.ru/?q=policy-privacy" title=""
-                                                    class="sf-depth-1">Политика обработки персональных данных</a></li>
-                                    </ul>
+
+<?
+                                    wp_nav_menu( array(
+                                    'menu'           => 3, // ID меню
+                                    'container'      => false,
+                                    'fallback_cb'    => false,
+                                    'depth'          => 1,
+                                    'menu_class'     => 'menu sf-menu sf-main-menu sf-horizontal sf-style-none',
+                                    'menu_id'        => 'superfish-1',
+                                    'walker'         => new Custom_Header_Menu(),
+                                    ) );
+                                    ?>
+
                                 </div>
                             </div>
                         </div>
@@ -197,7 +192,7 @@
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+
             <!-- Region Header bottom -->
             <div id="header_bottom_wrapper" class="header_bottom_wrapper img-bg"
                  style="background-image: url(https://x-cert.ru/sites/default/files/bg02.jpg); background-position: center top;">
@@ -257,6 +252,7 @@
                     </div>
                 </div>
             </div>
+            <?php endif; ?>
         </header>
 
         <!-- Content
