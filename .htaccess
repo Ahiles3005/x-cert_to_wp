@@ -28,6 +28,21 @@
     RewriteCond %{REQUEST_URI} ^/node/56/?$ [NC]
     RewriteRule ^ /sertifikacziya-produkczii/? [R=301,L]
 
+
+    RewriteCond %{QUERY_STRING} ^q=node/131(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/131/?$ [NC]
+    RewriteRule ^ /nasha-oblast/? [R=301,L]
+
+
+    RewriteCond %{QUERY_STRING} ^q=node/129(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/129/?$ [NC]
+    RewriteRule ^ /professionalizm/? [R=301,L]
+
+    RewriteCond %{QUERY_STRING} ^q=node/130(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/130/?$ [NC]
+    RewriteRule ^ /laboratorii/? [R=301,L]
+
+
     # /?q=node/142 -> /pravila-rassmotreniya-zhalob-i-apellyaczij-na-resheniya-organa-po-sertifikaczii/
     RewriteCond %{QUERY_STRING} ^q=node/142(&|$) [NC,OR]
     RewriteCond %{REQUEST_URI} ^/node/142/?$ [NC]
