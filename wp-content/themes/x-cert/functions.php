@@ -9,7 +9,7 @@ add_filter('wpcf7_autop_or_not', '__return_false');
 
 
 add_theme_support( 'menus' );
-
+add_theme_support( 'title-tag' );
 
 
 class Custom_Header_Menu extends Walker_Nav_Menu {

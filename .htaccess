@@ -1,0 +1,29 @@
+
+# BEGIN WordPress
+# Директивы (строки) между `BEGIN WordPress` и `END WordPress`
+# созданы автоматически и подлежат изменению только через фильтры WordPress.
+# Сделанные вручную изменения между этими маркерами будут перезаписаны.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+#редиректы
+#?q=portfolio  http://x-cert.loc/applicants/
+#https://x-cert.ru/?q=contacts http://x-cert.loc/contacts/
+# https://x-cert.ru/?q=policy-privacy http://x-cert.loc/policy-privacy/
+
+#https://x-cert.ru/?q=node/52 http://x-cert.loc/prava-i-obyazannosti-zayavitelya-pri-podtverzhdenii-sootvetstviya/
+# https://x-cert.ru/?q=node/56 http://x-cert.loc/sertifikacziya-produkczii/
+# https://x-cert.ru/?q=node/142 http://x-cert.loc/pravila-rassmotreniya-zhalob-i-apellyaczij-na-resheniya-organa-po-sertifikaczii/
+# https://x-cert.ru/?q=node/143 http://x-cert.loc/perechen-dokumentov-v-oblasti-podtverzhdeniya-sootvetstviya/
+# https://x-cert.ru/?q=node/144 http://x-cert.loc/osnovnye-dokumenty-ispolzuemye-v-os/
+# https://x-cert.ru/?q=node/145 http://x-cert.loc/shemy-podtverzhdeniya-sootvestviya/
+# https://x-cert.ru/?q=node/146 http://x-cert.loc/partnery/
