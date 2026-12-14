@@ -10,22 +10,22 @@
 
 
     <style type="text/css" media="screen">
-        @import url("/wp-content/themes/x-cert/css/tipsy.css");
+        /*@import url("/wp-content/themes/x-cert/css/tipsy.css");*/
     </style>
     <style type="text/css" media="all">
         /*@import url("/wp-content/themes/x-cert/css/views_isotope.css");*/
         /*@import url("/wp-content/themes/x-cert/css/colorbox.css");*/
 
     </style>
-    <link type="text/css" rel="stylesheet" href="/wp-content/themes/x-cert/css/popup.css" media="all" />
+<!--    <link type="text/css" rel="stylesheet" href="/wp-content/themes/x-cert/css/popup.css" media="all" />-->
     <style type="text/css" media="all">
-        @import url("/wp-content/themes/x-cert/css/animate.css");
+        /*@import url("/wp-content/themes/x-cert/css/animate.css");*/
         @import url("/wp-content/themes/x-cert/css/font-awesome.css");
         @import url("/wp-content/themes/x-cert/css/flexslider_img.css");
         @import url("/wp-content/themes/x-cert/css/flexslider.css");
-        @import url("/wp-content/themes/x-cert/css/tm_block_bg.css");
+        /*@import url("/wp-content/themes/x-cert/css/tm_block_bg.css");*/
         @import url("/wp-content/themes/x-cert/css/superfish.css");
-        @import url("/wp-content/themes/x-cert/css/shortcodes.css");
+        /*@import url("/wp-content/themes/x-cert/css/shortcodes.css");*/
     </style>
     <style type="text/css" media="screen">
         @import url("/wp-content/themes/x-cert/css/boilerplate.css");
@@ -37,11 +37,11 @@
 
 
 
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.easypiechart.js"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.appear.js"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/shortcodes.js"></script>
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.easypiechart.js"></script>-->
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.appear.js"></script>-->
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/shortcodes.js"></script>-->
    <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.colorbox-min.js"></script>
-    <script type="text/javascript" src="/wp-content/themes/x-cert/js/wow.js"></script>
+<!--    <script type="text/javascript" src="/wp-content/themes/x-cert/js/wow.js"></script>-->
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.flexslider-min.js"></script>
 
     <script type="text/javascript" src="/wp-content/themes/x-cert/js/jquery.hoverIntent.minified.js"></script>
