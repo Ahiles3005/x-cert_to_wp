@@ -87,7 +87,8 @@ $headers = [
 ];
 
 // Отправляем через wp_mail
-$to = get_option('admin_email');
+//$to = get_option('admin_email');
+$to = 'info@x-cert.ru, r.odnogulov@hardkod.com';
 $result = wp_mail($to, '[' . wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES) . '] ' . $subject, $body, $headers);
 
 if ($result) {

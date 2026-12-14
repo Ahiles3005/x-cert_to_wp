@@ -1,4 +1,61 @@
 
+# BEGIN x-cert redirects
+# Редиректы со старых адресов Drupal (x-cert.ru) на новые адреса WordPress.
+# Блок должен идти ДО правил WordPress, иначе catch-all на index.php перехватит запрос.
+# Завершающий "?" в RewriteRule отбрасывает исходный query string (?q=...).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /?q=portfolio -> /applicants/
+    RewriteCond %{QUERY_STRING} ^q=portfolio(&|$) [NC]
+    RewriteRule ^ /applicants/? [R=301,L]
+
+    # /?q=contacts -> /contacts/
+    RewriteCond %{QUERY_STRING} ^q=contacts(&|$) [NC]
+    RewriteRule ^ /contacts/? [R=301,L]
+
+    # /?q=policy-privacy -> /policy-privacy/
+    RewriteCond %{QUERY_STRING} ^q=policy-privacy(&|$) [NC]
+    RewriteRule ^ /policy-privacy/? [R=301,L]
+
+    # /?q=node/52 -> /prava-i-obyazannosti-zayavitelya-pri-podtverzhdenii-sootvetstviya/
+    RewriteCond %{QUERY_STRING} ^q=node/52(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/52/?$ [NC]
+    RewriteRule ^ /prava-i-obyazannosti-zayavitelya-pri-podtverzhdenii-sootvetstviya/? [R=301,L]
+
+    # /?q=node/56 -> /sertifikacziya-produkczii/
+    RewriteCond %{QUERY_STRING} ^q=node/56(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/56/?$ [NC]
+    RewriteRule ^ /sertifikacziya-produkczii/? [R=301,L]
+
+    # /?q=node/142 -> /pravila-rassmotreniya-zhalob-i-apellyaczij-na-resheniya-organa-po-sertifikaczii/
+    RewriteCond %{QUERY_STRING} ^q=node/142(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/142/?$ [NC]
+    RewriteRule ^ /pravila-rassmotreniya-zhalob-i-apellyaczij-na-resheniya-organa-po-sertifikaczii/? [R=301,L]
+
+    # /?q=node/143 -> /perechen-dokumentov-v-oblasti-podtverzhdeniya-sootvetstviya/
+    RewriteCond %{QUERY_STRING} ^q=node/143(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/143/?$ [NC]
+    RewriteRule ^ /perechen-dokumentov-v-oblasti-podtverzhdeniya-sootvetstviya/? [R=301,L]
+
+    # /?q=node/144 -> /osnovnye-dokumenty-ispolzuemye-v-os/
+    RewriteCond %{QUERY_STRING} ^q=node/144(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/144/?$ [NC]
+    RewriteRule ^ /osnovnye-dokumenty-ispolzuemye-v-os/? [R=301,L]
+
+    # /?q=node/145 -> /shemy-podtverzhdeniya-sootvestviya/
+    RewriteCond %{QUERY_STRING} ^q=node/145(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/145/?$ [NC]
+    RewriteRule ^ /shemy-podtverzhdeniya-sootvestviya/? [R=301,L]
+
+    # /?q=node/146 -> /partnery/
+    RewriteCond %{QUERY_STRING} ^q=node/146(&|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/node/146/?$ [NC]
+    RewriteRule ^ /partnery/? [R=301,L]
+</IfModule>
+
+# END x-cert redirects
+
 # BEGIN WordPress
 # Директивы (строки) между `BEGIN WordPress` и `END WordPress`
 # созданы автоматически и подлежат изменению только через фильтры WordPress.
@@ -14,16 +71,3 @@ RewriteRule . /index.php [L]
 </IfModule>
 
 # END WordPress
-
-#редиректы
-#?q=portfolio  http://x-cert.loc/applicants/
-#https://x-cert.ru/?q=contacts http://x-cert.loc/contacts/
-# https://x-cert.ru/?q=policy-privacy http://x-cert.loc/policy-privacy/
-
-#https://x-cert.ru/?q=node/52 http://x-cert.loc/prava-i-obyazannosti-zayavitelya-pri-podtverzhdenii-sootvetstviya/
-# https://x-cert.ru/?q=node/56 http://x-cert.loc/sertifikacziya-produkczii/
-# https://x-cert.ru/?q=node/142 http://x-cert.loc/pravila-rassmotreniya-zhalob-i-apellyaczij-na-resheniya-organa-po-sertifikaczii/
-# https://x-cert.ru/?q=node/143 http://x-cert.loc/perechen-dokumentov-v-oblasti-podtverzhdeniya-sootvetstviya/
-# https://x-cert.ru/?q=node/144 http://x-cert.loc/osnovnye-dokumenty-ispolzuemye-v-os/
-# https://x-cert.ru/?q=node/145 http://x-cert.loc/shemy-podtverzhdeniya-sootvestviya/
-# https://x-cert.ru/?q=node/146 http://x-cert.loc/partnery/
