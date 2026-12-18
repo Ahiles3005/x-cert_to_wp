@@ -194,7 +194,7 @@
 
             <!-- Region Header bottom -->
             <div id="header_bottom_wrapper" class="header_bottom_wrapper img-bg"
-                 style="background-image: url(https://x-cert.ru/sites/default/files/bg02.jpg); background-position: center top;">
+                 style="background-image: url(/wp-content/themes/x-cert/img/bg02.jpg); background-position: center top;">
                 <div class="container-12">
                     <div class="grid-12">
                         <div class="region region-header-bottom">
@@ -212,7 +212,7 @@
                                             <div class="views-row grid-4 alpha odd">
 
                                                 <h2 class="views-field views-field-title"><span class="field-content"><a
-                                                                href="/?q=node/131">Наша область</a></span></h2>
+                                                                href="/professionalizm/">Наша область</a></span></h2>
                                                 <div class="views-field views-field-body">
                                                     <div class="field-content"><p>Орган по сертификации
                                                             аккредитован:<br/>
@@ -223,7 +223,7 @@
                                             <div class="views-row grid-4 even">
 
                                                 <h2 class="views-field views-field-title"><span class="field-content"><a
-                                                                href="/?q=node/130">Лаборатории</a></span></h2>
+                                                                href="/laboratorii/">Лаборатории</a></span></h2>
                                                 <div class="views-field views-field-body">
                                                     <div class="field-content"><p>Мы сотрудничаем со многими лаборатория
                                                             по прямым договорам, что гарантирует...</p>
@@ -233,7 +233,7 @@
                                             <div class="views-row grid-4 omega odd">
 
                                                 <h2 class="views-field views-field-title"><span class="field-content"><a
-                                                                href="/?q=node/129">Профессионализм</a></span></h2>
+                                                                href="/professionalizm/">Профессионализм</a></span></h2>
                                                 <div class="views-field views-field-body">
                                                     <div class="field-content"><p>Мы делаем все, чтобы клиент остался
                                                             доволен результатами нашего сотрудничества и рассчитываем
