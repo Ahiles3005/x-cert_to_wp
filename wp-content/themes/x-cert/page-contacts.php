@@ -89,6 +89,10 @@ Template Name: Страница контакты
                                                             <div id="form-message" class="form-message"></div>
                                                             <form class=" contact-form" action="/send.php" method="post"
                                                                   id="contact-site-form" accept-charset="UTF-8">
+                                                            <?php if (function_exists('xcert_contact_form_fields')) {
+                                                                xcert_contact_form_fields();
+                                                                xcert_contact_form_honeypot();
+                                                            } ?>
                                                                 <div>
                                                                     <div class="form-item form-type-textfield form-item-name">
                                                                         <label class="element-invisible"

@@ -4,6 +4,10 @@ if (file_exists(ABSPATH . '/wp-content/themes/x-cert/includes/index-slider-confi
     include_once(ABSPATH . '/wp-content/themes/x-cert/includes/index-slider-config.php');
 }
 
+if (file_exists(ABSPATH . '/wp-content/themes/x-cert/includes/contact-form-antispam.php')) {
+    include_once(ABSPATH . '/wp-content/themes/x-cert/includes/contact-form-antispam.php');
+}
+
 
 add_filter('wpcf7_autop_or_not', '__return_false');
 

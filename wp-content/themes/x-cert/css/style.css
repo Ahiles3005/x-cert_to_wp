@@ -1751,3 +1751,13 @@ table .mini-day-on a:hover { text-decoration:underline; }
 	height:282px;
 	object-fit: cover;
 }
+
+/* Honeypot для формы обратной связи: поле не видно человеку, но его заполняет бот */
+.xc-honeypot {
+	position: absolute !important;
+	left: -9999px !important;
+	top: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}

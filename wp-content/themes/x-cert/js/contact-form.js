@@ -15,6 +15,13 @@ jQuery(function($) {
     $form.on('submit', function(e) {
         e.preventDefault();
 
+        // Защита от повторной отправки (двойной клик, спам-бот на клиенте)
+        if ($form.data('sending')) {
+            return;
+        }
+        $form.data('sending', true);
+        $form.find(':submit').prop('disabled', true);
+
         $.ajax({
             url: '/send.php',
             type: 'POST',
@@ -28,8 +35,15 @@ jQuery(function($) {
                     showMessage(response.message, 'error');
                 }
             },
-            error: function() {
-                showMessage('Ошибка отправки. Попробуйте позже.', 'error');
+            error: function(xhr) {
+                var text = (xhr.responseJSON && xhr.responseJSON.message)
+                    ? xhr.responseJSON.message
+                    : 'Ошибка отправки. Попробуйте позже.';
+                showMessage(text, 'error');
+            },
+            complete: function() {
+                $form.data('sending', false);
+                $form.find(':submit').prop('disabled', false);
             }
         });
     });

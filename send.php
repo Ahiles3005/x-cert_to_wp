@@ -14,6 +14,14 @@ if (!did_action('init')) {
     exit;
 }
 
+// Анти-спам модуль (обычно уже подключён из functions.php темы)
+if (!function_exists('xcert_contact_form_verify')) {
+    $antispam = __DIR__ . '/wp-content/themes/x-cert/includes/contact-form-antispam.php';
+    if (file_exists($antispam)) {
+        require_once $antispam;
+    }
+}
+
 $is_ajax = (
     (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest')
     || (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false)
@@ -39,13 +47,18 @@ $subject = isset($_POST['subject']) ? trim($_POST['subject']) : '';
 $message = isset($_POST['message']) ? trim($_POST['message']) : '';
 $agree   = isset($_POST['agree']);
 
+// Ограничиваем длину полей, чтобы через форму не слали мегабайтные письма
+$name    = mb_substr($name, 0, 255);
+$subject = mb_substr($subject, 0, 255);
+$message = mb_substr($message, 0, 10000);
+
 // Валидация
 $errors = [];
 
 if (empty($name)) {
     $errors[] = 'Укажите ваше имя';
 }
-if (empty($mail) || !is_email($mail)) {
+if (empty($mail) || !is_email($mail) || preg_match('/[\r\n]/', $mail)) {
     $errors[] = 'Укажите корректный email';
 }
 if (empty($subject)) {
@@ -68,22 +81,65 @@ if (!empty($errors)) {
     exit;
 }
 
+// Анти-спам проверки: honeypot, токен формы, задержка отправки, лимиты, содержимое
+if (function_exists('xcert_contact_form_verify')) {
+    $verdict = xcert_contact_form_verify([
+        'website'       => isset($_POST['website']) ? $_POST['website'] : '',
+        'xc_form_token' => isset($_POST['xc_form_token']) ? $_POST['xc_form_token'] : '',
+        'xc_form_ts'    => isset($_POST['xc_form_ts']) ? $_POST['xc_form_ts'] : 0,
+        'name'          => $name,
+        'mail'          => $mail,
+        'subject'       => $subject,
+        'message'       => $message,
+    ]);
+
+    if (!$verdict['ok']) {
+        // Бот: отвечаем «успех», но письмо не отправляем, чтобы не подсказывать ему причину отказа
+        if (!empty($verdict['quiet'])) {
+            if ($is_ajax) {
+                echo json_encode(['success' => true, 'message' => 'Сообщение отправлено']);
+            } else {
+                wp_safe_redirect(add_query_arg('form_status', 'success', wp_get_referer()) . '#contact-site-form');
+            }
+            exit;
+        }
+
+        if ($is_ajax) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $verdict['message']]);
+        } else {
+            wp_safe_redirect(add_query_arg('form_status', 'error', wp_get_referer()) . '#contact-site-form');
+        }
+        exit;
+    }
+}
+
 // Формируем тело письма
 $body = sprintf(
     "<strong>Имя:</strong> %s<br>\n" .
     "<strong>Email:</strong> %s<br>\n" .
     "<strong>Тема:</strong> %s<br>\n" .
-    "<strong>Сообщение:</strong><br>%s",
+    "<strong>Сообщение:</strong><br>%s<br>\n" .
+    "<hr><small>Отправлено: %s, IP: %s</small>",
     esc_html($name),
     esc_html($mail),
     esc_html($subject),
-    nl2br(esc_html($message))
+    nl2br(esc_html($message)),
+    esc_html(current_time('d.m.Y H:i:s')),
+    esc_html(function_exists('xcert_contact_form_client_ip') ? xcert_contact_form_client_ip() : '')
 );
 
 // Заголовки письма
+// From — адрес сайта (иначе сайт работает как open relay для подставных адресов),
+// адрес отправителя уходит в Reply-To.
+$site_host  = wp_parse_url(home_url(), PHP_URL_HOST);
+$from_email = 'noreply@' . ($site_host ? $site_host : 'localhost');
+$from_name  = 'Форма обратной связи — ' . wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
+
 $headers = [
     'Content-Type: text/html; charset=UTF-8',
-    'From: ' . $mail,
+    'From: ' . $from_name . ' <' . $from_email . '>',
+    'Reply-To: ' . $mail,
 ];
 
 // Отправляем через wp_mail
