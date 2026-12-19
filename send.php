@@ -25,7 +25,45 @@ if (!function_exists('xcert_contact_form_verify')) {
 $is_ajax = (
     (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest')
     || (isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false)
+    || !empty($_POST['is_ajax'])
 );
+
+/**
+ * URL для редиректа после обычного (не AJAX) POST.
+ *
+ * wp_get_referer() не подходит: он проверяет хост referer по home_url()
+ * и на втором домене возвращает false, из-за чего редирект уходит
+ * на сам /send.php. Здесь разрешаем все домены сайта.
+ *
+ * @return string
+ */
+function xcert_contact_form_referer()
+{
+    $allowed = array();
+
+    $home_host = wp_parse_url(home_url(), PHP_URL_HOST);
+    if ($home_host) {
+        $allowed[] = strtolower($home_host);
+    }
+
+    if (function_exists('xcert_all_domains')) {
+        $allowed = array_merge($allowed, xcert_all_domains());
+    }
+
+    if (!empty($_SERVER['HTTP_REFERER'])) {
+        $referer_host = wp_parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST);
+
+        if ($referer_host && in_array(strtolower($referer_host), $allowed, true)) {
+            return $_SERVER['HTTP_REFERER'];
+        }
+    }
+
+    // Fallback: главная страница текущего домена
+    $scheme = is_ssl() ? 'https' : 'http';
+    $host   = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : $home_host;
+
+    return $scheme . '://' . $host . '/';
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -76,7 +114,7 @@ if (!empty($errors)) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => implode(', ', $errors)]);
     } else {
-        wp_safe_redirect(add_query_arg('form_status', 'error', wp_get_referer()) . '#contact-site-form');
+        wp_safe_redirect(add_query_arg('form_status', 'error', xcert_contact_form_referer()) . '#contact-site-form');
     }
     exit;
 }
@@ -99,7 +137,7 @@ if (function_exists('xcert_contact_form_verify')) {
             if ($is_ajax) {
                 echo json_encode(['success' => true, 'message' => 'Сообщение отправлено']);
             } else {
-                wp_safe_redirect(add_query_arg('form_status', 'success', wp_get_referer()) . '#contact-site-form');
+                wp_safe_redirect(add_query_arg('form_status', 'success', xcert_contact_form_referer()) . '#contact-site-form');
             }
             exit;
         }
@@ -108,7 +146,7 @@ if (function_exists('xcert_contact_form_verify')) {
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => $verdict['message']]);
         } else {
-            wp_safe_redirect(add_query_arg('form_status', 'error', wp_get_referer()) . '#contact-site-form');
+            wp_safe_redirect(add_query_arg('form_status', 'error', xcert_contact_form_referer()) . '#contact-site-form');
         }
         exit;
     }
@@ -151,13 +189,13 @@ if ($result) {
     if ($is_ajax) {
         echo json_encode(['success' => true, 'message' => 'Сообщение отправлено']);
     } else {
-        wp_safe_redirect(add_query_arg('form_status', 'success', wp_get_referer()) . '#contact-site-form');
+        wp_safe_redirect(add_query_arg('form_status', 'success', xcert_contact_form_referer()) . '#contact-site-form');
     }
 } else {
     if ($is_ajax) {
         http_response_code(500);
         echo json_encode(['success' => false, 'message' => 'Ошибка отправки письма']);
     } else {
-        wp_safe_redirect(add_query_arg(['form_status' => 'error', 'form_error' => urlencode('Ошибка отправки письма')], wp_get_referer()) . '#contact-site-form');
+        wp_safe_redirect(add_query_arg(['form_status' => 'error', 'form_error' => urlencode('Ошибка отправки письма')], xcert_contact_form_referer()) . '#contact-site-form');
     }
 }

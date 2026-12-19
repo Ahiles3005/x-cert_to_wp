@@ -102,6 +102,8 @@ function xcert_contact_form_spam_patterns()
         'viagra|pharmacy|pharma|казино\s+онлайн',
         'продвижение\s+сайта|раскрут\w*|под\s+ключ\s+под\s+seo|seo\s+продвижение',
         'треб\w*\s+вложений|инвестици\w*\s+под\s+процент',
+        'https',
+        'http',
     );
 }
 
@@ -147,19 +149,7 @@ function xcert_contact_form_verify(array $fields)
         );
     }
 
-    // 4. Источник запроса: чужой Referer отклоняем (пустой Referer допустим).
-    if (!empty($_SERVER['HTTP_REFERER'])) {
-        $referer_host = wp_parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST);
-        $site_host    = wp_parse_url(home_url(), PHP_URL_HOST);
-
-        if ($referer_host && $site_host && strcasecmp($referer_host, $site_host) !== 0) {
-            xcert_contact_form_log('referer:' . $referer_host, $fields);
-
-            return array('ok' => false, 'quiet' => true, 'message' => '', 'reason' => 'referer');
-        }
-    }
-
-    // 5. Длина полей.
+    // 4. Длина полей.
     if (mb_strlen($message) > XC_CF_MAX_MESSAGE_LEN) {
         return array(
             'ok'      => false,
@@ -169,7 +159,7 @@ function xcert_contact_form_verify(array $fields)
         );
     }
 
-    // 6. Ссылки и сокращатели ссылок.
+    // 5. Ссылки и сокращатели ссылок.
     $links = preg_match_all('#https?://#i', $message . ' ' . $fields['subject']);
     $shorteners = preg_grep('#bit\.ly|tinyurl|cutt\.ly|clck\.ru|goo\.gl|t\.me/#i', array($message));
 
@@ -179,7 +169,7 @@ function xcert_contact_form_verify(array $fields)
         return array('ok' => false, 'quiet' => true, 'message' => '', 'reason' => 'links');
     }
 
-    // 7. Спам-tema в тексте.
+    // 6. Спам-tema в тексте.
     $haystack = mb_strtolower($message . ' ' . $fields['subject'] . ' ' . $fields['name']);
     foreach (xcert_contact_form_spam_patterns() as $pattern) {
         if (preg_match('#' . $pattern . '#iu', $haystack)) {
@@ -189,7 +179,7 @@ function xcert_contact_form_verify(array $fields)
         }
     }
 
-    // 8. Лимиты частоты.
+    // 7. Лимиты частоты.
     $ip = xcert_contact_form_client_ip();
     $limit = xcert_contact_form_rate_limit($ip, $mail);
 

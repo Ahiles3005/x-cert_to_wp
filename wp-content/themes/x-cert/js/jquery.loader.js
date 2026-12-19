@@ -39,30 +39,9 @@ jQuery(document).ready(function (jQuery) {
 		jQuery('#header .stickup').tmStickUp({});
 	}
 
-	// Contact form validation
-	var my_form_id = new tFormer('contact-site-form', {
-		fields: {
-			name: {
-				rules: "*"
-			},
-			mail: {
-				rules: "* @"
-			},
-			subject: {
-				rules: "*"
-			},
-			message: {
-				rules: "*"
-			}
-		}
-	});
-
-	// Contact form tooltips
-	jQuery(".contact-form .form-item-name").append('<div class="error-message">Обязательное поле!</div>');
-	jQuery(".contact-form .form-item-mail").append('<div class="error-message">Введите корректный E-mail!</div>');
-	jQuery(".contact-form .form-item-subject").append('<div class="error-message">Обязательное поле!</div>');
-	jQuery(".contact-form .form-item-agree").append('<div class="error-message">Обязательное поле!</div>');
-	jQuery(".contact-form .form-item-message .form-textarea-wrapper").append('<div class="error-message">Обязательное поле!</div>');
+	// Валидация контактной формы: tFormer отключён — он перехватывает submit
+	// и отправляет форму обычным POST вместо AJAX (см. contact-form.js).
+	// Обязательность полей проверяет браузер (атрибут required).
 
 	jQuery(".contact-form input[type='reset']").on("click", function($) {
 		jQuery(this).parents(".contact-form").find(".error").removeClass("error");

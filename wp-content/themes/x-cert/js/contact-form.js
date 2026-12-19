@@ -25,7 +25,7 @@ jQuery(function($) {
         $.ajax({
             url: '/send.php',
             type: 'POST',
-            data: $form.serialize(),
+            data: $form.serialize() + '&is_ajax=1',
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
