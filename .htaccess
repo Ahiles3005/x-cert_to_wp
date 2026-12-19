@@ -1,4 +1,21 @@
 
+# BEGIN x-cert multi-domain
+# Сайт работает на двух доменах одновременно: x-cert.ru и икссерт.рф.
+# Оба домена открывают один сайт БЕЗ 301 редиректа друг на друга.
+# www-варианты убираются (301 на без-www), но домен не меняется.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # www.x-cert.ru -> x-cert.ru (без www, тот же домен)
+    RewriteCond %{HTTP_HOST} ^www\.x-cert\.ru$ [NC]
+    RewriteRule ^(.*)$ /$1 [R=301,L]
+
+    # www.икссерт.рф -> икссерт.рф (без www, тот же домен)
+    RewriteCond %{HTTP_HOST} ^www\.xn--e1afgzdaj\.xn--p1ai$ [NC]
+    RewriteRule ^(.*)$ /$1 [R=301,L]
+</IfModule>
+# END x-cert multi-domain
+
 # BEGIN x-cert redirects
 # Редиректы со старых адресов Drupal (x-cert.ru) на новые адреса WordPress.
 # Блок должен идти ДО правил WordPress, иначе catch-all на index.php перехватит запрос.
