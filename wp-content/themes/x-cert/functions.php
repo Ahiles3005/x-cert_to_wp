@@ -8,6 +8,25 @@ if (file_exists(ABSPATH . '/wp-content/themes/x-cert/includes/contact-form-antis
     include_once(ABSPATH . '/wp-content/themes/x-cert/includes/contact-form-antispam.php');
 }
 
+// Сайт работает на нескольких доменах одновременно (x-cert.ru и икссерт.рф)
+if (file_exists(ABSPATH . '/wp-content/themes/x-cert/includes/multi-domain.php')) {
+    include_once(ABSPATH . '/wp-content/themes/x-cert/includes/multi-domain.php');
+}
+
+//// ДИАГНОСТИКА: показать какой домен активен (убрать после отладки)
+//add_action('wp_head', function() {
+//    if (!function_exists('xcert_request_domain')) return;
+//
+//    echo "<!-- MULTI-DOMAIN DIAGNOSTICS -->\n";
+//    echo "<!-- current_host: " . esc_html(xcert_request_domain()) . " -->\n";
+//    echo "<!-- main_domain: " . esc_html(xcert_main_domain()) . " -->\n";
+//    echo "<!-- all_domains: " . esc_html(implode(', ', xcert_all_domains())) . " -->\n";
+//    echo "<!-- is_known_domain: " . (xcert_is_known_domain() ? 'YES' : 'NO') . " -->\n";
+//    echo "<!-- intl available: " . (function_exists('idn_to_ascii') ? 'YES' : 'NO') . " -->\n";
+//    echo "<!-- make_relative test: " . esc_html(function_exists('xcert_make_relative') ? xcert_make_relative('https://x-cert.ru/test/') : 'function not found') . " -->\n";
+//    echo "<!-- /MULTI-DOMAIN DIAGNOSTICS -->\n";
+//}, 1);
+
 
 add_filter('wpcf7_autop_or_not', '__return_false');
 
@@ -80,7 +99,12 @@ class Custom_Header_Menu extends Walker_Nav_Menu {
             $link_classes[] = 'active';
         }
 
-        $output .= '<a href="' . esc_url( $item->url ) . '" title="' . esc_attr( $item->attr_title ) . '" class="' . esc_attr( implode( ' ', $link_classes ) ) . '">';
+        // Подменяем хост на текущий домен (для мультименного сайта)
+        $url = function_exists('xcert_make_relative')
+            ? xcert_make_relative($item->url)
+            : $item->url;
+
+        $output .= '<a href="' . esc_url( $url ) . '" title="' . esc_attr( $item->attr_title ) . '" class="' . esc_attr( implode( ' ', $link_classes ) ) . '">';
         $output .= esc_html( $item->title );
         $output .= '</a>';
     }
@@ -151,7 +175,12 @@ class Custom_Footer_Menu extends Walker_Nav_Menu {
 
         $link_classes = $active ? 'active' : '';
 
-        $output .= '<a href="' . esc_url( $item->url ) . '" title="' . esc_attr( $item->attr_title ) . '" class="' . esc_attr( $link_classes ) . '">';
+        // Подменяем хост на текущий домен (для мультименного сайта)
+        $url = function_exists('xcert_make_relative')
+            ? xcert_make_relative($item->url)
+            : $item->url;
+
+        $output .= '<a href="' . esc_url( $url ) . '" title="' . esc_attr( $item->attr_title ) . '" class="' . esc_attr( $link_classes ) . '">';
         $output .= esc_html( $item->title );
         $output .= '</a>';
     }
